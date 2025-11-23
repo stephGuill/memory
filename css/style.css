@@ -1,0 +1,966 @@
+/* Reset et styles de base */
+/* Commentaire de section : réinitialisation et fondations du design */
+
+* {
+    /* Sélecteur universel : applique ces règles à TOUS les éléments HTML */
+    margin: 0; /* Supprime les marges par défaut du navigateur */
+    padding: 0; /* Supprime les espacements internes par défaut */
+    box-sizing: border-box; /* Change le modèle de boîte CSS : inclut padding et border dans width/height */
+    /* Évite les débordements inattendus lors du dimensionnement */
+}
+
+body {
+    /* Sélecteur d'élément : définit l'apparence globale de la page */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    /* Police de caractères avec liste de fallback pour compatibilité */
+    /* Segoe UI : police moderne de Microsoft, puis alternatives si indisponible */
+    
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* Arrière-plan dégradé diagonal (135 degrés) */
+    /* Couleurs : bleu clair vers violet foncé pour effet moderne */
+    /* 0% et 100% : positions des couleurs dans le dégradé */
+    
+    min-height: 100vh; /* Hauteur minimale = 100% de la hauteur de la fenêtre */
+    /* vh (viewport height) : unité relative à la taille de l'écran */
+    
+    color: #333; /* Couleur de texte par défaut : gris foncé pour lisibilité */
+    line-height: 1.6; /* Espacement entre les lignes : 1.6 fois la taille de police */
+    /* Améliore la lisibilité du texte */
+}
+
+.container {
+    /* Sélecteur de classe : conteneur principal de mise en page */
+    max-width: 1200px; /* Largeur maximale pour limiter l'étirement sur grands écrans */
+    /* 1200px : standard pour une lecture confortable */
+    
+    margin: 0 auto; /* Centrage horizontal automatique */
+    /* 0 : marges verticales nulles, auto : centrage horizontal */
+    
+    padding: 20px; /* Espacement interne de 20 pixels sur tous les côtés */
+    min-height: 100vh; /* Hauteur minimale = hauteur de la fenêtre */
+    
+    display: flex; /* Active le modèle Flexbox pour la mise en page */
+    flex-direction: column; /* Disposition verticale des éléments enfants */
+    /* Les éléments s'empilent de haut en bas */
+}
+
+/* Header */
+/* Commentaire de section : styles pour l'en-tête de page */
+
+header {
+    /* Sélecteur d'élément : styles pour la balise header */
+    background: rgba(255, 255, 255, 0.95); /* Arrière-plan blanc semi-transparent */
+    /* rgba() : Rouge, Vert, Bleu, Alpha (transparence) */
+    /* 0.95 : 95% d'opacité, crée un effet de verre dépoli */
+    
+    border-radius: 15px; /* Coins arrondis de 15 pixels */
+    padding: 20px; /* Espacement interne de 20 pixels */
+    margin-bottom: 30px; /* Marge inférieure de 30 pixels */
+    
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Ombre portée pour effet de profondeur */
+    /* Paramètres : décalage-x décalage-y flou couleur */
+    /* 0 8px : ombre vers le bas, 32px : flou important, 0.1 : très transparente */
+    
+    backdrop-filter: blur(10px); /* Effet de flou sur l'arrière-plan */
+    /* Propriété moderne pour effet "glassmorphism" */
+}
+
+header h1 {
+    /* Sélecteur descendant : titre principal dans l'en-tête */
+    text-align: center; /* Centrage horizontal du texte */
+    color: #4a5568; /* Couleur gris-bleu foncé pour contraste */
+    font-size: 2.5rem; /* Taille de police : 2.5 fois la taille de base */
+    /* rem : unité relative à la taille de police racine (généralement 16px) */
+    
+    margin-bottom: 15px; /* Marge inférieure de 15 pixels */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Ombre du texte pour relief */
+    /* Paramètres : décalage-x décalage-y flou couleur */
+    /* Effet subtil pour donner de la profondeur au titre */
+}
+
+nav {
+    /* Sélecteur d'élément : conteneur de navigation */
+    display: flex; /* Active Flexbox pour alignement des liens */
+    justify-content: center; /* Centrage horizontal des éléments enfants */
+    gap: 20px; /* Espacement de 20 pixels entre chaque élément */
+    /* Propriété moderne pour gérer les espaces uniformément */
+    
+    flex-wrap: wrap; /* Permet le retour à la ligne si nécessaire */
+    /* Utile pour l'adaptation mobile : les liens passent en dessous */
+}
+
+.nav-link {
+    /* Sélecteur de classe : style pour les liens de navigation */
+    padding: 12px 24px; /* Espacement interne : 12px vertical, 24px horizontal */
+    /* Crée une zone cliquable confortable */
+    
+    background: linear-gradient(45deg, #667eea, #764ba2); /* Dégradé de fond diagonal */
+    /* 45deg : angle diagonal, couleurs du bleu au violet */
+    
+    color: white; /* Texte blanc pour contraste sur fond coloré */
+    text-decoration: none; /* Supprime le soulignement par défaut des liens */
+    border-radius: 25px; /* Coins très arrondis pour effet "pilule" */
+    
+    font-weight: 600; /* Épaisseur de police semi-gras */
+    /* 600 : valeur numérique entre normal (400) et gras (700) */
+    
+    transition: all 0.3s ease; /* Animation fluide sur tous les changements */
+    /* 0.3s : durée, ease : courbe d'accélération naturelle */
+    
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Ombre portée pour effet 3D */
+    /* Ombre vers le bas avec flou important et transparence modérée */
+}
+
+.nav-link:hover {
+    /* Pseudo-classe : état au survol de la souris */
+    transform: translateY(-2px); /* Déplacement vertical de -2 pixels */
+    /* Effet de "levitation" au survol */
+    
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* Ombre plus prononcée */
+    /* Augmente l'effet de profondeur pendant le survol */
+}
+
+.nav-link.active {
+    /* Sélecteur de classes combinées : lien actif */
+    background: linear-gradient(45deg, #48bb78, #38a169); /* Dégradé vert pour distinction */
+    /* Couleur différente pour indiquer la page actuelle */
+}
+
+/* Main content */
+/* Commentaire de section : styles pour le contenu principal */
+
+main {
+    /* Sélecteur d'élément : conteneur principal du contenu */
+    flex: 1; /* Prend tout l'espace disponible dans le conteneur flex parent */
+    /* Propriété raccourcie pour flex-grow: 1, flex-shrink: 1, flex-basis: 0 */
+    /* Permet au main de s'étendre pour remplir la hauteur restante */
+    
+    background: rgba(255, 255, 255, 0.95); /* Arrière-plan blanc semi-transparent */
+    border-radius: 15px; /* Coins arrondis cohérents avec le header */
+    padding: 30px; /* Espacement interne généreux pour le contenu */
+    
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Ombre similaire au header */
+    backdrop-filter: blur(10px); /* Effet de flou pour glassmorphism */
+}
+
+/* Welcome section */
+/* Commentaire de section : styles pour la section d'accueil */
+
+.welcome-section {
+    /* Sélecteur de classe : section d'introduction sur la page d'accueil */
+    text-align: center; /* Centrage de tout le texte */
+    margin-bottom: 40px; /* Marge inférieure importante pour séparation */
+}
+
+.welcome-section h2 {
+    /* Sélecteur descendant : sous-titre dans la section d'accueil */
+    color: #4a5568; /* Couleur cohérente avec le titre principal */
+    font-size: 2rem; /* Taille légèrement plus petite que h1 */
+    margin-bottom: 10px; /* Espacement sous le titre */
+}
+
+.welcome-section p {
+    /* Sélecteur descendant : paragraphe dans la section d'accueil */
+    color: #718096; /* Couleur gris plus claire pour texte secondaire */
+    font-size: 1.1rem; /* Taille légèrement supérieure au texte normal */
+    /* Améliore la lisibilité du texte d'introduction */
+}
+
+/* Game setup */
+/* Commentaire de section : styles pour la configuration de jeu */
+
+.game-setup {
+    /* Sélecteur de classe : conteneur du formulaire de configuration */
+    max-width: 500px; /* Largeur maximale pour éviter l'étirement excessif */
+    margin: 0 auto 40px; /* Centrage horizontal + marge inférieure */
+    /* Syntaxe raccourcie : margin-top margin-right margin-bottom margin-left */
+    /* 0 auto 40px = 0 auto 40px auto */
+}
+
+.setup-form {
+    /* Sélecteur de classe : formulaire de configuration proprement dit */
+    background: #f7fafc; /* Arrière-plan gris très clair */
+    /* Couleur neutre pour faire ressortir les champs de formulaire */
+    
+    padding: 30px; /* Espacement interne généreux */
+    border-radius: 15px; /* Coins arrondis cohérents avec le design */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Ombre douce pour profondeur */
+}
+
+.form-group {
+    /* Sélecteur de classe : groupe label + champ de formulaire */
+    margin-bottom: 20px; /* Espacement entre chaque groupe de champs */
+}
+
+.form-group label {
+    /* Sélecteur descendant : étiquettes dans les groupes de formulaire */
+    display: block; /* Affichage en bloc pour occupation complète de la largeur */
+    /* Force le label à prendre toute la largeur et passer à la ligne */
+    
+    margin-bottom: 8px; /* Espacement entre le label et le champ */
+    font-weight: 600; /* Police semi-grasse pour importance */
+    color: #4a5568; /* Couleur sombre pour lisibilité */
+}
+
+.form-group input,
+.form-group select {
+    /* Sélecteur multiple : champs de saisie et listes déroulantes */
+    /* Permet d'appliquer les mêmes styles aux deux types d'éléments */
+    
+    width: 100%; /* Largeur complète du conteneur parent */
+    padding: 12px 15px; /* Espacement interne : 12px vertical, 15px horizontal */
+    /* Crée une zone de saisie confortable */
+    
+    border: 2px solid #e2e8f0; /* Bordure grise claire de 2 pixels */
+    /* solid : bordure continue, couleur neutre */
+    
+    border-radius: 10px; /* Coins arrondis pour cohérence visuelle */
+    font-size: 1rem; /* Taille de police standard pour lisibilité */
+    
+    transition: border-color 0.3s ease; /* Animation fluide sur la couleur de bordure */
+    /* Réagit aux changements d'état (focus, hover) */
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    /* Pseudo-classe : état de focus (sélection) des champs */
+    outline: none; /* Supprime la bordure de focus par défaut du navigateur */
+    /* Remplacée par notre style personnalisé ci-dessous */
+    
+    border-color: #667eea; /* Bordure bleue pour indiquer la sélection */
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); /* Halo coloré autour du champ */
+    /* Paramètres : offset-x offset-y blur spread color */
+    /* 0 0 0 3px : pas de décalage, pas de flou, étendue de 3px */
+    /* rgba avec faible opacité pour effet subtil */
+}
+
+/* Buttons */
+/* Commentaire de section : styles pour les boutons */
+
+.btn {
+    /* Sélecteur de classe : style de base pour tous les boutons */
+    padding: 12px 24px; /* Espacement interne pour zone cliquable confortable */
+    
+    background: linear-gradient(45deg, #48bb78, #38a169); /* Dégradé vert par défaut */
+    /* Couleur positive et engageante pour les actions */
+    
+    color: white; /* Texte blanc pour contraste optimal */
+    border: none; /* Supprime la bordure par défaut des boutons */
+    border-radius: 10px; /* Coins arrondis modérés */
+    
+    font-size: 1rem; /* Taille de police standard */
+    font-weight: 600; /* Police semi-grasse pour importance */
+    cursor: pointer; /* Curseur en forme de main au survol */
+    /* Indique clairement que l'élément est cliquable */
+    
+    transition: all 0.3s ease; /* Animation fluide sur tous les changements */
+    text-decoration: none; /* Supprime le soulignement pour les liens-boutons */
+    display: inline-block; /* Affichage en ligne-bloc pour dimensionnement */
+    /* Permet d'appliquer width/height tout en restant sur la même ligne */
+    
+    text-align: center; /* Centrage du texte dans le bouton */
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3); /* Ombre colorée assortie */
+    /* Utilise la couleur principale du bouton avec transparence */
+}
+
+.btn:hover {
+    /* Pseudo-classe : état de survol des boutons */
+    transform: translateY(-2px); /* Effet de "levitation" au survol */
+    box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4); /* Ombre renforcée */
+    /* Augmente l'effet de profondeur pour feedback visuel */
+}
+
+.btn-primary {
+    /* Sélecteur de classe : variante principale des boutons */
+    background: linear-gradient(45deg, #667eea, #764ba2); /* Dégradé bleu-violet */
+    /* Couleur principale du thème pour actions importantes */
+    
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); /* Ombre assortie à la couleur */
+}
+
+.btn-secondary {
+    /* Sélecteur de classe : variante secondaire des boutons */
+    background: linear-gradient(45deg, #718096, #4a5568); /* Dégradé gris */
+    /* Couleur neutre pour actions moins prioritaires */
+    
+    box-shadow: 0 4px 15px rgba(113, 128, 150, 0.3); /* Ombre grise correspondante */
+}
+
+.start-btn {
+    /* Sélecteur de classe : bouton de démarrage spécifique */
+    width: 100%; /* Largeur complète du conteneur */
+    /* Rend le bouton plus visible et facile à cliquer */
+    
+    padding: 15px; /* Espacement interne plus généreux */
+    font-size: 1.1rem; /* Taille de police légèrement plus grande */
+    /* Emphasise l'importance de cette action */
+}
+
+/* Game board */
+/* Commentaire de section : styles pour le plateau de jeu */
+
+.game-container {
+    /* Sélecteur de classe : conteneur global du jeu */
+    max-width: 800px; /* Largeur maximale pour éviter l'étirement excessif */
+    margin: 0 auto; /* Centrage horizontal automatique */
+}
+
+.game-header {
+    /* Sélecteur de classe : en-tête de la zone de jeu */
+    display: flex; /* Active Flexbox pour alignement horizontal */
+    justify-content: space-between; /* Espace maximum entre les éléments */
+    /* Sépare le titre et les contrôles aux extrémités */
+    
+    align-items: center; /* Alignement vertical centré */
+    margin-bottom: 30px; /* Espacement sous l'en-tête */
+    flex-wrap: wrap; /* Permet le retour à la ligne sur mobile */
+    gap: 15px; /* Espacement entre les éléments qui passent à la ligne */
+}
+
+.game-header h2 {
+    /* Sélecteur descendant : titre dans l'en-tête de jeu */
+    color: #4a5568; /* Couleur cohérente avec le thème */
+    font-size: 2rem; /* Taille importante pour hiérarchie visuelle */
+}
+
+.game-controls {
+    /* Sélecteur de classe : conteneur des boutons de contrôle */
+    display: flex; /* Alignement horizontal des boutons */
+    gap: 10px; /* Espacement uniforme entre les boutons */
+}
+
+.game-board {
+    /* Sélecteur de classe : plateau de jeu principal */
+    display: grid; /* Active CSS Grid pour disposition en grille */
+    /* Parfait pour organiser les cartes en lignes et colonnes */
+    
+    gap: 15px; /* Espacement uniforme entre toutes les cartes */
+    margin-bottom: 30px; /* Marge inférieure pour séparation */
+    justify-content: center; /* Centrage de la grille dans son conteneur */
+    
+    background: #f7fafc; /* Arrière-plan gris clair pour délimiter la zone */
+    padding: 25px; /* Espacement interne autour des cartes */
+    border-radius: 15px; /* Coins arrondis cohérents */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Ombre douce pour profondeur */
+}
+
+/* Grilles adaptatives selon le nombre de cartes */
+/* Commentaire de section : configuration dynamique des colonnes */
+
+.game-board[data-pairs="3"] { grid-template-columns: repeat(3, 1fr); }
+/* Sélecteur d'attribut : 3 paires = 6 cartes en grille 3x2 */
+/* repeat(3, 1fr) : 3 colonnes de taille égale (1 fraction chacune) */
+
+.game-board[data-pairs="4"] { grid-template-columns: repeat(4, 1fr); }
+/* 4 paires = 8 cartes en grille 4x2 */
+
+.game-board[data-pairs="5"] { grid-template-columns: repeat(4, 1fr); }
+/* 5 paires = 10 cartes en grille 4x3 (avec 2 cases vides) */
+
+.game-board[data-pairs="6"] { grid-template-columns: repeat(4, 1fr); }
+/* 6 paires = 12 cartes en grille 4x3 */
+
+.game-board[data-pairs="7"] { grid-template-columns: repeat(4, 1fr); }
+/* 7 paires = 14 cartes en grille 4x4 (avec 2 cases vides) */
+
+.game-board[data-pairs="8"] { grid-template-columns: repeat(4, 1fr); }
+/* 8 paires = 16 cartes en grille 4x4 */
+
+.game-board[data-pairs="9"] { grid-template-columns: repeat(5, 1fr); }
+/* 9 paires = 18 cartes en grille 5x4 (avec 2 cases vides) */
+
+.game-board[data-pairs="10"] { grid-template-columns: repeat(5, 1fr); }
+/* 10 paires = 20 cartes en grille 5x4 */
+
+.game-board[data-pairs="11"] { grid-template-columns: repeat(6, 1fr); }
+/* 11 paires = 22 cartes en grille 6x4 (avec 2 cases vides) */
+
+.game-board[data-pairs="12"] { grid-template-columns: repeat(6, 1fr); }
+/* 12 paires = 24 cartes en grille 6x4 */
+
+.card {
+    /* Sélecteur de classe : style des cartes individuelles */
+    aspect-ratio: 1; /* Rapport hauteur/largeur de 1:1 pour cartes carrées */
+    /* Propriété moderne pour maintenir les proportions */
+    
+    background: linear-gradient(45deg, #667eea, #764ba2); /* Dégradé du thème principal */
+    /* Couleur de base quand la carte est face cachée */
+    
+    border-radius: 15px; /* Coins arrondis pour cohérence visuelle */
+    
+    display: flex; /* Active Flexbox pour centrage du contenu */
+    align-items: center; /* Centrage vertical du symbole */
+    justify-content: center; /* Centrage horizontal du symbole */
+    
+    font-size: 2rem; /* Taille importante pour les symboles emoji */
+    transition: all 0.3s ease; /* Animation fluide sur tous changements */
+    /* Couvre les transformations, couleurs, ombres, etc. */
+    
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Ombre pour effet de profondeur */
+    user-select: none; /* Empêche la sélection du texte (symboles) */
+    /* Améliore l'expérience utilisateur en évitant les sélections accidentelles */
+    
+    min-height: 80px; /* Hauteur minimale pour cibles tactiles confortables */
+    min-width: 80px; /* Largeur minimale assortie */
+    /* Respecte les standards d'accessibilité (44px minimum recommandé) */
+    
+    text-decoration: none; /* Supprime le soulignement pour les liens-cartes */
+    color: white; /* Couleur du texte (symboles) */
+    cursor: pointer; /* Curseur en forme de main pour indiquer l'interactivité */
+}
+
+.card:hover {
+    /* Pseudo-classe : état de survol des cartes */
+    transform: translateY(-5px); /* Effet de "levitation" plus prononcé */
+    /* Plus marqué que les boutons pour feedback ludique */
+    
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); /* Ombre renforcée au survol */
+    /* Augmente l'illusion de profondeur */
+}
+
+.card.flipped {
+    /* Sélecteur de classes combinées : carte retournée (face visible) */
+    background: linear-gradient(45deg, #48bb78, #38a169); /* Dégradé vert pour distinction */
+    /* Couleur différente pour indiquer l'état "retournée" */
+    
+    color: white; /* Maintient la lisibilité des symboles */
+}
+
+.card.matched {
+    /* Sélecteur de classes combinées : carte appariée avec succès */
+    background: linear-gradient(45deg, #ed8936, #dd6b20); /* Dégradé orange pour succès */
+    /* Couleur de réussite distincte du vert "retournée" */
+    
+    animation: pulse 0.5s ease-in-out; /* Animation de pulsation pour feedback */
+    /* Durée courte pour effet rapide sans gêner le jeu */
+}
+
+@keyframes pulse {
+    /* Définition de l'animation de pulsation */
+    0% { transform: scale(1); } /* État initial : taille normale */
+    50% { transform: scale(1.1); } /* Milieu : agrandissement de 10% */
+    100% { transform: scale(1); } /* État final : retour à la taille normale */
+    /* Effet d'agrandissement puis rétrécissement pour attirer l'attention */
+}
+
+.game-stats {
+    /* Sélecteur de classe : panneau des statistiques de jeu */
+    background: #f7fafc; /* Arrière-plan gris clair pour délimitation */
+    padding: 20px; /* Espacement interne confortable */
+    border-radius: 15px; /* Coins arrondis cohérents avec le thème */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Ombre douce pour profondeur */
+    text-align: center; /* Centrage de tout le contenu textuel */
+}
+
+.game-stats p {
+    /* Sélecteur descendant : paragraphes dans les statistiques */
+    margin: 10px 0; /* Marge verticale de 10px, pas de marge horizontale */
+    font-size: 1.1rem; /* Taille légèrement plus grande pour lisibilité */
+    color: #4a5568; /* Couleur cohérente avec le thème */
+}
+
+.game-over {
+    /* Sélecteur de classe : message de fin de partie */
+    color: #48bb78; /* Couleur verte pour sentiment positif */
+    font-size: 1.2rem; /* Taille plus grande pour importance */
+    font-weight: bold; /* Police grasse pour emphasis */
+}
+
+/* Messages */
+/* Commentaire de section : styles pour les messages d'information */
+
+.message {
+    /* Sélecteur de classe : conteneur de base pour tous les messages */
+    padding: 15px; /* Espacement interne pour lisibilité */
+    border-radius: 10px; /* Coins arrondis pour douceur visuelle */
+    margin-bottom: 20px; /* Espacement sous chaque message */
+    text-align: center; /* Centrage du texte pour impact visuel */
+    font-weight: 600; /* Police semi-grasse pour importance */
+}
+
+.message.success {
+    /* Sélecteur de classes combinées : message de succès */
+    background: linear-gradient(45deg, #48bb78, #38a169); /* Dégradé vert */
+    /* Couleur universellement associée au succès et à la validation */
+    
+    color: white; /* Texte blanc pour contraste optimal sur fond coloré */
+}
+
+.message.error {
+    /* Sélecteur de classes combinées : message d'erreur */
+    background: linear-gradient(45deg, #f56565, #e53e3e); /* Dégradé rouge */
+    /* Couleur d'alerte pour signaler les problèmes */
+    
+    color: white; /* Texte blanc pour lisibilité maximale */
+}
+
+.message.info {
+    /* Sélecteur de classes combinées : message informatif */
+    background: linear-gradient(45deg, #667eea, #764ba2); /* Dégradé du thème principal */
+    /* Utilise les couleurs principales pour information neutre */
+    
+    color: white; /* Texte blanc cohérent avec les autres messages */
+}
+
+/* Leaderboard */
+/* Commentaire de section : styles pour le classement des scores */
+
+.leaderboard-container {
+    /* Sélecteur de classe : conteneur principal du classement */
+    max-width: 1000px; /* Largeur maximale pour tableaux lisibles */
+    /* Plus large que les autres sections pour accommoder les colonnes */
+    
+    margin: 0 auto; /* Centrage horizontal automatique */
+}
+
+.leaderboard-table {
+    /* Sélecteur de classe : tableau principal du classement */
+    width: 100%; /* Largeur complète du conteneur */
+    border-collapse: collapse; /* Supprime les espaces entre les cellules */
+    /* Crée un tableau avec bordures continues */
+    
+    background: white; /* Arrière-plan blanc pour contraste et lisibilité */
+    border-radius: 15px; /* Coins arrondis pour cohérence visuelle */
+    overflow: hidden; /* Masque le contenu qui dépasse les coins arrondis */
+    /* Nécessaire pour que border-radius fonctionne avec les tableaux */
+    
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Ombre douce pour profondeur */
+    margin-bottom: 20px; /* Espacement sous le tableau */
+    table-layout: auto; /* Laisse les colonnes calculer leur largeur naturellement */
+    min-width: 720px; /* Largeur minimale pour empêcher l'écrasement complet sur mobile */
+}
+
+.leaderboard-table thead {
+    /* Sélecteur descendant : en-tête du tableau de classement */
+    background: linear-gradient(45deg, #667eea, #764ba2); /* Dégradé du thème */
+    /* Utilise les couleurs principales pour cohérence */
+    
+    color: white; /* Texte blanc pour contraste sur fond coloré */
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    /* Sélecteur multiple : toutes les cellules du tableau (en-têtes et données) */
+    padding: 15px; /* Espacement interne généreux pour lisibilité */
+    text-align: left; /* Alignement à gauche pour lecture naturelle */
+    /* Exception : les colonnes numériques pourraient être centrées */
+    
+    border-bottom: 1px solid #e2e8f0; /* Bordure inférieure grise claire */
+    /* Sépare visuellement chaque ligne pour faciliter la lecture */
+}
+
+.leaderboard-table tbody tr:hover {
+    /* Sélecteur descendant avec pseudo-classe : survol des lignes de données */
+    background: #f7fafc; /* Arrière-plan gris très clair au survol */
+    /* Feedback visuel pour améliorer l'expérience utilisateur */
+}
+
+.rank {
+    /* Sélecteur de classe : colonne des rangs/positions */
+    font-size: 1.2rem; /* Taille plus grande pour importance */
+    font-weight: bold; /* Police grasse pour emphasis */
+    text-align: center; /* Centrage pour les numéros et médailles */
+    /* Traitement spécial car contient souvent des emoji ou numéros */
+}
+
+.player a {
+    /* Sélecteur descendant : liens vers profils dans la colonne joueur */
+    color: #667eea; /* Couleur bleue du thème pour les liens */
+    text-decoration: none; /* Supprime le soulignement par défaut */
+    font-weight: 600; /* Police semi-grasse pour distinction */
+}
+
+.player a:hover {
+    /* Pseudo-classe : état de survol des liens de profil */
+    text-decoration: underline; /* Ajoute un soulignement au survol */
+    /* Feedback visuel standard pour indiquer l'interactivité des liens */
+}
+
+/* Profile */
+/* Commentaire de section : styles pour les profils de joueurs */
+
+.profile-container {
+    /* Sélecteur de classe : conteneur principal des profils */
+    max-width: 800px; /* Largeur maximale adaptée au contenu de profil */
+    margin: 0 auto; /* Centrage horizontal automatique */
+}
+
+.profile-search {
+    /* Sélecteur de classe : section de recherche de profils */
+    text-align: center; /* Centrage du contenu de recherche */
+    margin-bottom: 30px; /* Espacement sous la section de recherche */
+}
+
+.search-form {
+    /* Sélecteur de classe : formulaire de recherche de joueurs */
+    max-width: 400px; /* Largeur maximale pour formulaire compact */
+    margin: 30px auto; /* Centrage avec marges verticales */
+    /* 30px auto : 30px en haut/bas, centrage horizontal */
+    
+    background: #f7fafc; /* Arrière-plan gris clair pour délimitation */
+    padding: 30px; /* Espacement interne généreux */
+    border-radius: 15px; /* Coins arrondis cohérents */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Ombre douce pour profondeur */
+}
+
+.players-list {
+    /* Sélecteur de classe : section listant tous les joueurs */
+    margin-top: 40px; /* Espacement important au-dessus de la liste */
+}
+
+.players-grid {
+    /* Sélecteur de classe : grille d'affichage des cartes de joueurs */
+    display: grid; /* Active CSS Grid pour disposition en grille */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    /* Configuration de grille responsive :
+       - auto-fill : crée autant de colonnes que possible
+       - minmax(250px, 1fr) : largeur minimum 250px, maximum flexible
+       - S'adapte automatiquement à la largeur disponible */
+    
+    gap: 15px; /* Espacement uniforme entre toutes les cartes */
+    margin-top: 20px; /* Espacement au-dessus de la grille */
+}
+
+.player-card {
+    /* Sélecteur de classe : carte individuelle de joueur */
+    background: #f7fafc; /* Arrière-plan gris clair par défaut */
+    padding: 20px; /* Espacement interne confortable */
+    border-radius: 15px; /* Coins arrondis pour douceur */
+    text-decoration: none; /* Supprime le soulignement des liens */
+    color: #4a5568; /* Couleur de texte par défaut */
+    
+    transition: all 0.3s ease; /* Animation fluide sur tous changements */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Ombre douce pour profondeur */
+    display: block; /* Affichage en bloc pour occupation complète */
+    /* Permet au lien de couvrir toute la carte */
+}
+
+.player-card:hover {
+    /* Pseudo-classe : état de survol des cartes de joueur */
+    transform: translateY(-5px); /* Effet de "levitation" au survol */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Ombre renforcée */
+    
+    background: linear-gradient(45deg, #667eea, #764ba2); /* Dégradé du thème au survol */
+    /* Transformation visuelle forte pour feedback interactif */
+    
+    color: white; /* Texte blanc pour contraste sur fond coloré */
+}
+
+.player-name {
+    /* Sélecteur de classe : nom du joueur dans la carte */
+    display: block; /* Affichage en bloc pour occupation complète */
+    font-weight: 600; /* Police semi-grasse pour importance */
+    font-size: 1.1rem; /* Taille légèrement plus grande */
+    margin-bottom: 5px; /* Espacement sous le nom */
+}
+
+.player-stats {
+    /* Sélecteur de classe : statistiques résumées du joueur */
+    font-size: 0.9rem; /* Taille plus petite pour information secondaire */
+    opacity: 0.8; /* Transparence partielle pour hiérarchie visuelle */
+    /* Rend les stats moins proéminentes que le nom */
+}
+
+.stats-grid {
+    /* Sélecteur de classe : grille d'affichage des statistiques détaillées */
+    display: grid; /* Active CSS Grid pour disposition organisée */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Configuration responsive :
+       - auto-fit : ajuste le nombre de colonnes selon l'espace
+       - minmax(200px, 1fr) : minimum 200px, maximum flexible
+       - Différent d'auto-fill : auto-fit étire les colonnes existantes */
+    
+    gap: 20px; /* Espacement uniforme entre les cartes de statistiques */
+    margin: 30px 0; /* Marges verticales de 30px, pas de marges horizontales */
+}
+
+.stat-card {
+    /* Sélecteur de classe : carte individuelle de statistique */
+    background: linear-gradient(45deg, #f7fafc, #edf2f7); /* Dégradé gris subtil */
+    /* Utilise deux nuances de gris pour effet de profondeur discret */
+    
+    padding: 25px; /* Espacement interne généreux */
+    border-radius: 15px; /* Coins arrondis pour cohérence */
+    text-align: center; /* Centrage du contenu pour présentation claire */
+    
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Ombre douce pour profondeur */
+    border-left: 5px solid #667eea; /* Bordure gauche colorée pour accent */
+    /* Utilise la couleur principale du thème pour cohérence */
+}
+
+.stat-card h3 {
+    /* Sélecteur descendant : titre de la statistique */
+    color: #4a5568; /* Couleur sombre pour lisibilité */
+    margin-bottom: 10px; /* Espacement sous le titre */
+    font-size: 1rem; /* Taille standard pour les labels */
+}
+
+.stat-value {
+    /* Sélecteur de classe : valeur numérique de la statistique */
+    font-size: 2rem; /* Taille importante pour impact visuel */
+    font-weight: bold; /* Police grasse pour emphasis */
+    color: #667eea; /* Couleur du thème principal pour cohérence */
+    display: block; /* Affichage en bloc pour occupation complète */
+    /* Force la valeur à prendre toute la largeur et créer une nouvelle ligne */
+}
+
+.history-table {
+    /* Sélecteur de classe : tableau d'historique des parties */
+    width: 100%; /* Largeur complète du conteneur */
+    border-collapse: collapse; /* Supprime les espaces entre cellules */
+    margin-top: 20px; /* Espacement au-dessus du tableau */
+    
+    background: white; /* Arrière-plan blanc pour lisibilité */
+    border-radius: 10px; /* Coins arrondis plus doux que les autres tables */
+    overflow: hidden; /* Masque le contenu dépassant pour border-radius */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Ombre plus douce que leaderboard */
+}
+
+.history-table th,
+.history-table td {
+    /* Sélecteur multiple : toutes les cellules du tableau d'historique */
+    padding: 12px 15px; /* Espacement plus compact que le leaderboard */
+    /* 12px vertical, 15px horizontal pour densité d'information */
+    
+    text-align: left; /* Alignement à gauche pour lecture naturelle */
+    border-bottom: 1px solid #e2e8f0; /* Bordure de séparation */
+    min-width: 600px; /* Force un scroll horizontal si trop étroit */
+}
+
+.history-table thead {
+    /* Sélecteur descendant : en-tête du tableau d'historique */
+    background: #f7fafc; /* Arrière-plan gris clair (pas de dégradé) */
+    /* Plus discret que le leaderboard car information secondaire */
+    
+    color: #4a5568; /* Couleur sombre pour contraste sur fond clair */
+    font-weight: 600; /* Police semi-grasse pour distinction */
+}
+
+/* Info section */
+/* Commentaire de section : styles pour les sections d'information */
+
+.info-section {
+    /* Sélecteur de classe : conteneur des cartes d'information */
+    display: grid; /* Active CSS Grid pour disposition organisée */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* Configuration responsive :
+       - auto-fit : ajuste automatiquement le nombre de colonnes
+       - minmax(300px, 1fr) : largeur minimum 300px pour lisibilité du contenu
+       - S'adapte à différentes tailles d'écran */
+    
+    gap: 20px; /* Espacement uniforme entre les cartes */
+    margin-top: 40px; /* Espacement important au-dessus de la section */
+}
+
+.info-card {
+    /* Sélecteur de classe : carte individuelle d'information */
+    background: #f7fafc; /* Arrière-plan gris clair neutre */
+    padding: 25px; /* Espacement interne généreux pour lisibilité */
+    border-radius: 15px; /* Coins arrondis cohérents avec le thème */
+    
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Ombre douce pour profondeur */
+    border-left: 5px solid #667eea; /* Bordure gauche colorée pour accent */
+    /* Même style que les stat-cards pour cohérence visuelle */
+}
+
+.info-card h3 {
+    /* Sélecteur descendant : titre de la carte d'information */
+    color: #4a5568; /* Couleur sombre pour lisibilité */
+    margin-bottom: 10px; /* Espacement sous le titre */
+    font-size: 1.2rem; /* Taille légèrement plus grande que les stat-cards */
+    /* Hiérarchie visuelle pour distinguer les types de contenu */
+}
+
+.info-card p {
+    /* Sélecteur descendant : paragraphe dans la carte d'information */
+    color: #718096; /* Couleur gris plus claire pour texte secondaire */
+    line-height: 1.6; /* Espacement entre lignes pour lisibilité */
+    /* Améliore la lecture de textes plus longs */
+}
+
+/* Utility classes */
+/* Commentaire de section : classes utilitaires réutilisables */
+
+.no-data {
+    /* Sélecteur de classe : style pour les messages "aucune donnée" */
+    text-align: center; /* Centrage du texte pour impact visuel */
+    color: #718096; /* Couleur grise pour information secondaire */
+    font-style: italic; /* Style italique pour différenciation */
+    /* Indique visuellement que c'est un message informatif, pas du contenu */
+    
+    padding: 40px; /* Espacement interne important pour aération */
+    /* Évite que le message paraisse perdu dans l'espace */
+}
+
+/* Footer */
+/* Commentaire de section : styles pour le pied de page */
+
+footer {
+    /* Sélecteur d'élément : pied de page général */
+    text-align: center; /* Centrage du contenu du footer */
+    margin-top: 30px; /* Espacement au-dessus du footer */
+    padding: 20px; /* Espacement interne pour confort */
+    color: rgba(255, 255, 255, 0.8); /* Texte blanc semi-transparent */
+    /* S'harmonise avec l'arrière-plan dégradé du body */
+    /* Opacité réduite pour discrétion du footer */
+}
+
+/* Responsive design */
+/* Commentaire de section : styles adaptatifs pour différentes tailles d'écran */
+
+@media (max-width: 768px) {
+    /* Media query : styles pour tablettes et écrans moyens (≤ 768px) */
+    /* Point de rupture standard pour la transition desktop/mobile */
+    
+    .container {
+        /* Adaptation du conteneur principal pour écrans plus petits */
+        padding: 10px; /* Réduction de l'espacement pour économiser l'espace */
+        /* Passe de 20px à 10px pour optimiser l'utilisation de l'écran */
+    }
+    
+    header h1 {
+        /* Adaptation du titre principal pour écrans moyens */
+        font-size: 2rem; /* Réduction de la taille : 2.5rem → 2rem */
+        /* Évite les débordements et améliore la lisibilité mobile */
+    }
+    
+    .nav-link {
+        /* Adaptation des liens de navigation pour écrans tactiles */
+        padding: 10px 16px; /* Réduction légère de l'espacement */
+        /* Maintient une zone tactile suffisante tout en économisant l'espace */
+        
+        font-size: 0.9rem; /* Légère réduction de la taille de police */
+        /* Permet de faire tenir plus de liens sur une ligne */
+    }
+    
+    .game-board {
+        /* Adaptation du plateau de jeu pour écrans plus petits */
+        padding: 15px; /* Réduction de l'espacement interne */
+        gap: 10px; /* Réduction de l'espace entre les cartes */
+        /* Optimise l'utilisation de l'espace disponible */
+    }
+    
+    .card {
+        /* Adaptation des cartes pour écrans tactiles */
+        font-size: 1.5rem; /* Réduction de la taille des symboles */
+        min-height: 60px; /* Réduction de la taille minimale */
+        min-width: 60px; /* Réduction assortie de la largeur */
+        /* Garde des dimensions tactiles correctes (>44px) */
+    }
+    
+    .game-header {
+        /* Adaptation de l'en-tête de jeu pour mobile */
+        flex-direction: column; /* Passage en disposition verticale */
+        /* Les éléments s'empilent au lieu d'être côte à côte */
+        
+        text-align: center; /* Centrage de tous les éléments */
+        /* Améliore l'apparence en disposition verticale */
+    }
+    
+    .leaderboard-table {
+        /* Adaptation du tableau de classement pour écrans moyens */
+        font-size: 0.9rem; /* Réduction de la taille de police */
+        /* Permet de faire tenir plus d'informations dans un espace réduit */
+    }
+    
+    .leaderboard-table th,
+    .leaderboard-table td {
+        /* Adaptation des cellules de tableau pour mobile */
+        padding: 10px 8px; /* Réduction significative de l'espacement */
+        /* Optimise l'utilisation de l'espace horizontal limité */
+    }
+    
+    .stats-grid {
+        /* Adaptation de la grille de statistiques pour écrans moyens */
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        /* Réduction de la largeur minimale : 200px → 150px */
+        /* Permet plus de colonnes sur les écrans moyens */
+    }
+    
+    .stat-value {
+        /* Adaptation des valeurs de statistiques pour écrans plus petits */
+        font-size: 1.5rem; /* Réduction de la taille : 2rem → 1.5rem */
+        /* Maintient l'impact visuel tout en économisant l'espace */
+    }
+}
+
+@media (max-width: 480px) {
+    /* Media query : styles pour smartphones et petits écrans (≤ 480px) */
+    /* Point de rupture pour les très petits écrans mobiles */
+    
+    .card {
+        /* Adaptation drastique des cartes pour très petits écrans */
+        font-size: 1.2rem; /* Réduction supplémentaire des symboles */
+        min-height: 50px; /* Taille minimale réduite mais restant tactile */
+        min-width: 50px; /* Largeur assortie */
+        /* Limite inférieure pour maintenir l'utilisabilité tactile */
+    }
+    
+    .game-board[data-pairs="10"],
+    .game-board[data-pairs="11"],
+    .game-board[data-pairs="12"] {
+        /* Adaptation des grilles complexes pour très petits écrans */
+        grid-template-columns: repeat(4, 1fr);
+        /* Force les grandes grilles (5-6 colonnes) à 4 colonnes maximum */
+        /* Évite des cartes trop petites sur smartphones */
+        /* Crée plus de lignes mais garde des cartes utilisables */
+    }
+}
+
+/* Responsive tables */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; /* Scroll horizontal si le tableau dépasse */
+    -webkit-overflow-scrolling: touch; /* Défilement fluide iOS */
+}
+
+/* Mode table empilée sur petits écrans */
+@media (max-width: 600px) {
+    .stacked-table table thead {
+        display: none; /* Cache l'en-tête pour mode carte */
+    }
+    .stacked-table table,
+    .stacked-table table tbody,
+    .stacked-table table tr,
+    .stacked-table table td {
+        display: block;
+        width: 100%;
+    }
+    .stacked-table table tr {
+        margin-bottom: 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .stacked-table table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .stacked-table table td:last-child { border-bottom: none; }
+    .stacked-table table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #4a5568;
+        display: block;
+        margin-bottom: 4px;
+    }
+}
+
+/* Masque quelques colonnes peu critiques sur très petits écrans */
+@media (max-width: 480px) {
+    /* Scores: masque Mouvements, Difficulté, Date */
+    .stacked-table .leaderboard-table.scores-table th:nth-child(4),
+    .stacked-table .leaderboard-table.scores-table td:nth-child(4),
+    .stacked-table .leaderboard-table.scores-table th:nth-child(6),
+    .stacked-table .leaderboard-table.scores-table td:nth-child(6),
+    .stacked-table .leaderboard-table.scores-table th:nth-child(7),
+    .stacked-table .leaderboard-table.scores-table td:nth-child(7) { display: none; }
+
+    /* Joueurs: masque Parties jouées et Score moyen */
+    .stacked-table .leaderboard-table.players-table th:nth-child(4),
+    .stacked-table .leaderboard-table.players-table td:nth-child(4),
+    .stacked-table .leaderboard-table.players-table th:nth-child(5),
+    .stacked-table .leaderboard-table.players-table td:nth-child(5) { display: none; }
+}
